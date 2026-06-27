@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wireframe · Portfolio Mobile Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     WIREFRAME — low-fidelity. Map sang Tailwind + React sau này.
+     Tone: sáng / trẻ trung / năng động. Khối xám = placeholder.
+     ============================================================ */
+  :root{
+    --bg:#ffffff;
+    --bg-alt:#f5f7fb;
+    --ink:#1f2430;
+    --muted:#8a93a6;
+    --line:#d8dee9;
+    --ph:#e5e9f0;            /* placeholder block */
+    --ph-2:#dde3ee;
+    --accent:#5b6cff;        /* indigo */
+    --accent-2:#ff7a8a;      /* coral  */
+    --accent-3:#19c3b1;      /* teal   */
+    --radius:16px;
+    --gap:24px;
+    --maxw:1120px;
+    --pad-y:96px;
+    --shadow:0 8px 30px rgba(31,36,48,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    margin:0;font-family:'Poppins',system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,p{margin:0}
+  a{color:inherit;text-decoration:none}
+
+  /* -------- helpers (utility-like, dễ port Tailwind) -------- */
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .section{padding:var(--pad-y) 0;position:relative}
+  .section--alt{background:var(--bg-alt)}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+  .cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+  .cards-2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
+  .stack{display:flex;flex-direction:column;gap:16px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .center{text-align:center}
+
+  /* -------- annotation badge cho từng section -------- */
+  .wf-tag{
+    position:absolute;top:20px;left:24px;
+    font-size:12px;font-weight:600;letter-spacing:.04em;
+    color:var(--accent);background:#eef0ff;
+    border:1px solid #d9ddff;border-radius:999px;
+    padding:4px 12px;
+  }
+  .eyebrow{font-size:13px;font-weight:600;color:var(--accent-2);letter-spacing:.08em;text-transform:uppercase}
+  .h-sec{font-size:34px;font-weight:700;margin:8px 0 14px}
+  .lead{color:var(--muted);max-width:56ch}
+
+  /* -------- generic placeholders -------- */
+  .ph{background:var(--ph);border-radius:var(--radius)}
+  .ph-line{height:12px;background:var(--ph);border-radius:6px}
+  .ph-line.sm{width:60%}
+  .ph-line.xs{width:35%}
+  .ph-text{display:flex;flex-direction:column;gap:10px}
+
+  .lottie-ph{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    border:2px dashed var(--accent);border-radius:var(--radius);
+    color:var(--accent);font-size:13px;font-weight:600;
+    background:repeating-linear-gradient(45deg,#f4f6ff,#f4f6ff 12px,#eef1ff 12px,#eef1ff 24px);
+    padding:18px;min-height:120px;
+  }
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:600;font-size:14px;border:1px solid transparent;cursor:pointer}
+  .btn--primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+  .btn--ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+
+  .chip{font-size:12px;font-weight:600;color:#4b5266;background:#eef1f7;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .tag{font-size:11px;font-weight:600;color:var(--accent-3);background:#e6faf6;border-radius:6px;padding:4px 8px}
+
+  /* -------- NAV -------- */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav__inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+  .logo .dot{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-3))}
+  .nav__links{display:flex;gap:22px;font-size:14px;font-weight:500;color:#4b5266}
+  .nav__links a:hover{color:var(--accent)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .hamburger span{width:22px;height:2px;background:var(--ink)}
+
+  /* -------- HERO -------- */
+  .hero{padding-top:148px;padding-bottom:80px;background:
+    radial-gradient(1200px 400px at 80% -10%, #eef1ff 0%, transparent 60%),
+    radial-gradient(900px 380px at 0% 10%, #fff0f2 0%, transparent 55%)}
+  .hero h1{font-size:52px;line-height:1.1;font-weight:700}
+  .hero .grad{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .scroll-cue{margin-top:28px;display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+  .scroll-cue .lottie-ph{min-height:0;padding:8px 12px}
+
+  /* -------- HIGHLIGHTS / stat -------- */
+  .stat{text-align:center;padding:26px 18px}
+  .stat .num{font-size:34px;font-weight:700;color:var(--accent)}
+  .stat .lbl{color:var(--muted);font-size:13px;margin-top:6px}
+
+  /* -------- SKILLS -------- */
+  .skill-group{margin-bottom:22px}
+  .skill-group h4{font-size:14px;color:var(--muted);margin-bottom:12px}
+  .logo-pill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:500}
+  .logo-pill .ic{width:22px;height:22px;border-radius:6px;background:var(--ph-2)}
+
+  /* -------- PHILOSOPHY -------- */
+  .quote{font-size:26px;font-weight:600;line-height:1.4;max-width:24ch}
+  .principle{display:flex;gap:14px;align-items:flex-start}
+  .principle .ic{width:40px;height:40px;border-radius:12px;background:#eef1ff;flex:0 0 auto}
+
+  /* -------- PROJECT card / phone mockup -------- */
+  .phone{aspect-ratio:9/16;background:var(--ph);border-radius:22px;border:6px solid #cfd6e4;position:relative}
+  .phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:46px;height:6px;border-radius:6px;background:#cfd6e4}
+
+  /* -------- CASE STUDY -------- */
+  .case-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  .metric{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .metric .m-num{font-size:24px;font-weight:700;color:var(--accent-3)}
+
+  /* -------- ARCHITECTURE -------- */
+  .arch{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap;justify-content:center}
+  .arch .layer{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 16px;text-align:center;font-weight:600}
+  .arch .arrow{display:flex;align-items:center;color:var(--muted);font-size:22px}
+
+  /* -------- TIMELINE -------- */
+  .timeline{position:relative;padding-left:32px}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding-bottom:34px}
+  .tl-item::before{content:"";position:absolute;left:-32px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+  .tl-year{font-weight:700;color:var(--accent)}
+
+  /* -------- BLOG / REPO -------- */
+  .thumb{aspect-ratio:16/9;background:var(--ph);border-radius:12px;margin-bottom:14px}
+  .repo-lang{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .repo-lang .d{width:10px;height:10px;border-radius:50%;background:var(--accent-2)}
+  .repo-stats{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:10px}
+
+  /* -------- CV -------- */
+  .cv{display:flex;align-items:center;gap:32px;background:linear-gradient(135deg,#eef1ff,#fff0f2);border:1px solid var(--line);border-radius:24px;padding:36px}
+
+  /* -------- CONTACT -------- */
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:13px;font-weight:600;color:#4b5266}
+  .field .input{height:44px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .field .input.area{height:110px}
+  .social{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+  .social .s{display:flex;align-items:center;gap:12px;font-weight:500}
+  .social .s .ic{width:34px;height:34px;border-radius:10px;background:var(--ph-2)}
+
+  /* -------- FOOTER -------- */
+  .footer{background:#1f2430;color:#cbd2e0;padding:48px 0}
+  .footer a{color:#cbd2e0}
+  .footer__top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  .footer__links{display:flex;gap:20px;font-size:14px;flex-wrap:wrap}
+  .footer__bottom{margin-top:28px;padding-top:20px;border-top:1px solid #333a4a;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#8a93a6}
+
+  /* -------- back to top -------- */
+  .to-top{position:fixed;right:22px;bottom:22px;z-index:60;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:var(--shadow)}
+
+  /* ===================== RESPONSIVE ===================== */
+  @media(max-width:768px){
+    :root{--pad-y:64px}
+    .nav__links{display:none}
+    .hamburger{display:flex}
+    .grid-2,.cards-3,.cards-4,.cards-2,.case-cols{grid-template-columns:1fr}
+    .hero{padding-top:120px}
+    .hero h1{font-size:38px}
+    .h-sec{font-size:27px}
+    .cv{flex-direction:column;text-align:center}
+    .arch .arrow{transform:rotate(90deg)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <div class="logo"><span class="dot"></span> &lt;Tên của bạn&gt;</div>
+    <nav class="nav__links">
+      <a href="#about">Giới thiệu</a>
+      <a href="#what">Tôi làm gì</a>
+      <a href="#skills">Kỹ năng</a>
+      <a href="#projects">Dự án</a>
+      <a href="#blog">Bài viết</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+    <div class="row">
+      <a href="#cv" class="btn btn--primary" style="padding:10px 18px">Tải CV</a>
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== 01 · HERO ===================== -->
+<section id="hero" class="hero">
+  <span class="wf-tag">01 · Hero</span>
+  <div class="container grid-2">
+    <div class="stack">
+      <span class="eyebrow">Mobile Developer</span>
+      <h1>Xin chào, tôi là <span class="grad">&lt;Tên&gt;</span><br/>Tôi xây app mobile</h1>
+      <p class="lead">Tagline 1 dòng ngắn gọn — bạn giải quyết vấn đề gì, cho ai, bằng công nghệ nào.</p>
+      <div class="row" style="margin-top:8px">
+        <a href="#projects" class="btn btn--primary">Xem dự án</a>
+        <a href="#cv" class="btn btn--ghost">Tải CV</a>
+      </div>
+      <div class="scroll-cue"><span class="lottie-ph">[ LOTTIE: scroll ↓ ]</span> Cuộn xuống khám phá</div>
+    </div>
+    <div class="lottie-ph" style="min-height:340px">[ LOTTIE: dev + phone — hero illustration ]</div>
+  </div>
+</section>
+
+<!-- ===================== 02 · ABOUT ===================== -->
+<section id="about" class="section section--alt">
+  <span class="wf-tag">02 · Giới thiệu bản thân</span>
+  <div class="container grid-2">
+    <div class="lottie-ph" style="min-height:300px">[ LOTTIE / Avatar ]</div>
+    <div class="stack">
+      <span class="eyebrow">Về tôi</span>
+      <h2 class="h-sec">Một câu giới thiệu ngắn về bạn</h2>
+      <div class="ph-text">
+        <span class="ph-line"></span><span class="ph-line"></span>
+        <span class="ph-line"></span><span class="ph-line sm"></span>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span class="chip">iOS</span><span class="chip">Android</span>
+        <span class="chip">Flutter</span><span class="chip">React Native</span>
+        <span class="chip">UI/UX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 · HIGHLIGHTS ===================== -->
+<section id="highlights" class="section">
+  <span class="wf-tag">03 · Điểm nổi bật</span>
+  <div class="container">
+    <div class="center stack" style="align-items:center;margin-bottom:36px">
+      <span class="eyebrow">Con số</span>
+      <h2 class="h-sec">Điểm nổi bật</h2>
+    </div>
+    <div class="cards-4">
+      <div class="card stat"><div class="num">5+</div><div class="lbl">Năm kinh nghiệm</div></div>
+      <div class="card stat"><div class="num">20+</div><div class="lbl">App đã phát hành</div></div>
+      <div class="card stat"><div class="num">1M+</div><div class="lbl">Lượt tải</div></div>
+      <div class="card stat"><div class="num">4.8★</div><div class="lbl">Đánh giá TB</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 · WHAT I DO ===================== -->
+<section id="what" class="section section--alt">
+  <span class="wf-tag">04 · Tôi làm gì?</span>
+  <div class="container">
+    <div class="center stack" style="align-items:center;margin-bottom:36px">
+      <span class="eyebrow">Dịch vụ</span>
+      <h2 class="h-sec">Tôi làm gì?</h2>
+    </div>
+    <div class="cards-3">
+      <div class="card stack">
+        <div class="lottie-ph" style="min-height:90px">[ LOTTIE: iOS ]</div>
+        <h3>iOS Development</h3>
+        <div class="ph-text"><span class="ph-line"></span><span class="ph-line sm"></span></div>
+      </div>
+      <div class="card stack">
+        <div class="lottie-ph" style="min-height:90px">[ LOTTIE: Android ]</div>
+        <h3>Android Development</h3>
+        <div class="ph-text"><span class="ph-line"></span><span class="ph-line sm"></span></div>
+      </div>
+      <div class="card stack">
+        <div class="lottie-ph" style="min-height:90px">[ LOTTIE: Cross-platform ]</div>
+        <h3>Cross-platform</h3>
+        <div class="ph-text"><span class="ph-line"></span><span class="ph-line sm"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 · SKILLS & TECH ===================== -->
+<section id="skills" class="section">
+  <span class="wf-tag">05 · Kỹ năng & công nghệ</span>
+  <div class="container">
+    <div class="stack" style="margin-bottom:36px">
+      <span class="eyebrow">Tech stack</span>
+      <h2 class="h-sec">Kỹ năng & công nghệ</h2>
+    </div>
+    <div class="skill-group">
+      <h4>Ngôn ngữ</h4>
+      <div class="row">
+        <span class="logo-pill"><span class="ic"></span>Swift</span>
+        <span class="logo-pill"><span class="ic"></span>Kotlin</span>
+        <span class="logo-pill"><span class="ic"></span>Dart</span>
+        <span class="logo-pill"><span class="ic"></span>TypeScript</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Framework</h4>
+      <div class="row">
+        <span class="logo-pill"><span class="ic"></span>SwiftUI</span>
+        <span class="logo-pill"><span class="ic"></span>Jetpack Compose</span>
+        <span class="logo-pill"><span class="ic"></span>Flutter</span>
+        <span class="logo-pill"><span class="ic"></span>React Native</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Công cụ</h4>
+      <div class="row">
+        <span class="logo-pill"><span class="ic"></span>Xcode</span>
+        <span class="logo-pill"><span class="ic"></span>Android Studio</span>
+        <span class="logo-pill"><span class="ic"></span>Firebase</span>
+        <span class="logo-pill"><span class="ic"></span>Git</span>
+        <span class="logo-pill"><span class="ic"></span>CI/CD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 · PHILOSOPHY ===================== -->
+<section id="philosophy" class="section section--alt">
+  <span class="wf-tag">06 · Triết lý phát triển phần mềm</span>
+  <div class="container grid-2">
+    <div class="stack">
+      <span class="eyebrow">Triết lý</span>
+      <p class="quote">"Câu triết lý nổi bật về cách bạn xây dựng phần mềm."</p>
+    </div>
+    <div class="stack" style="gap:22px">
+      <div class="principle"><span class="ic"></span><div class="ph-text" style="flex:1"><span class="ph-line"></span><span class="ph-line sm"></span></div></div>
+      <div class="principle"><span class="ic"></span><div class="ph-text" style="flex:1"><span class="ph-line"></span><span class="ph-line sm"></span></div></div>
+      <div class="principle"><span class="ic"></span><div class="ph-text" style="flex:1"><span class="ph-line"></span><span class="ph-line sm"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 · FEATURED PROJECTS ===================== -->
+<section id="projects" class="section">
+  <span class="wf-tag">07 · Dự án nổi bật</span>
+  <div class="container">
+    <div class="center stack" style="align-items:center;margin-bottom:36px">
+      <span class="eyebrow">Portfolio</span>
+      <h2 class="h-sec">Dự án nổi bật</h2>
+    </div>
+    <div class="cards-3">
+      <div class="card stack">
+        <div class="phone"></div>
+        <h3>Tên app</h3>
+        <div class="row"><span class="tag">Swift</span><span class="tag">SwiftUI</span></div>
+        <div class="row"><a class="btn btn--ghost" style="padding:8px 14px">App Store</a><a class="btn btn--ghost" style="padding:8px 14px">Code</a></div>
+      </div>
+      <div class="card stack">
+        <div class="phone"></div>
+        <h3>Tên app</h3>
+        <div class="row"><span class="tag">Kotlin</span><span class="tag">Compose</span></div>
+        <div class="row"><a class="btn btn--ghost" style="padding:8px 14px">Google Play</a><a class="btn btn--ghost" style="padding:8px 14px">Code</a></div>
+      </div>
+      <div class="card stack">
+        <div class="phone"></div>
+        <h3>Tên app</h3>
+        <div class="row"><span class="tag">Flutter</span><span class="tag">Dart</span></div>
+        <div class="row"><a class="btn btn--ghost" style="padding:8px 14px">Demo</a><a class="btn btn--ghost" style="padding:8px 14px">Code</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 · CASE STUDY ===================== -->
+<section id="case" class="section section--alt">
+  <span class="wf-tag">08 · Case study</span>
+  <div class="container">
+    <div class="grid-2" style="align-items:flex-start">
+      <div class="stack">
+        <span class="eyebrow">Case study</span>
+        <h2 class="h-sec">Tên dự án — câu chuyện chi tiết</h2>
+        <div class="case-cols">
+          <div class="card stack"><h4>Vấn đề</h4><div class="ph-text"><span class="ph-line"></span><span class="ph-line sm"></span></div></div>
+          <div class="card stack"><h4>Giải pháp</h4><div class="ph-text"><span class="ph-line"></span><span class="ph-line sm"></span></div></div>
+          <div class="card stack"><h4>Kết quả</h4><div class="ph-text"><span class="ph-line"></span><span class="ph-line sm"></span></div></div>
+        </div>
+      </div>
+      <div class="lottie-ph" style="min-height:280px">[ LOTTIE / Mockup minh hoạ ]</div>
+    </div>
+    <div class="cards-3" style="margin-top:28px">
+      <div class="metric"><span class="m-num">+40%</span><span class="lbl">Retention</span></div>
+      <div class="metric"><span class="m-num">-30%</span><span class="lbl">Crash rate</span></div>
+      <div class="metric"><span class="m-num">4.2→4.8★</span><span class="lbl">Rating</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 · SYSTEM ARCHITECTURE ===================== -->
+<section id="architecture" class="section">
+  <span class="wf-tag">09 · Kiến trúc hệ thống</span>
+  <div class="container">
+    <div class="center stack" style="align-items:center;margin-bottom:36px">
+      <span class="eyebrow">Kỹ thuật</span>
+      <h2 class="h-sec">Kiến trúc hệ thống</h2>
+      <p class="lead center">Ghi chú pattern: MVVM · Clean Architecture · Modularization</p>
+    </div>
+    <div class="arch">
+      <div class="layer">UI Layer<br/><small style="color:var(--muted);font-weight:400">Views / Compose</small></div>
+      <div class="arrow">→</div>
+      <div class="layer">Domain<br/><small style="color:var(--muted);font-weight:400">UseCases</small></div>
+      <div class="arrow">→</div>
+      <div class="layer">Data<br/><small style="color:var(--muted);font-weight:400">Repository</small></div>
+      <div class="arrow">→</div>
+      <div class="layer">API / DB<br/><small style="color:var(--muted);font-weight:400">Remote / Local</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10 · CAREER JOURNEY ===================== -->
+<section id="career" class="section section--alt">
+  <span class="wf-tag">10 · Hành trình sự nghiệp</span>
+  <div class="container">
+    <div class="stack" style="margin-bottom:36px">
+      <span class="eyebrow">Kinh nghiệm</span>
+      <h2 class="h-sec">Hành trình sự nghiệp</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-year">2024</div><strong>Senior Mobile Dev @ Company</strong><div class="ph-text" style="margin-top:8px"><span class="ph-line"></span><span class="ph-line sm"></span></div></div>
+      <div class="tl-item"><div class="tl-year">2022</div><strong>Mobile Dev @ Company</strong><div class="ph-text" style="margin-top:8px"><span class="ph-line"></span><span class="ph-line sm"></span></div></div>
+      <div class="tl-item"><div class="tl-year">2020</div><strong>Junior Developer @ Company</strong><div class="ph-text" style="margin-top:8px"><span class="ph-line"></span><span class="ph-line sm"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 11 · TECHNICAL ARTICLES ===================== -->
+<section id="blog" class="section">
+  <span class="wf-tag">11 · Bài viết kỹ thuật</span>
+  <div class="container">
+    <div class="center stack" style="align-items:center;margin-bottom:36px">
+      <span class="eyebrow">Blog</span>
+      <h2 class="h-sec">Bài viết kỹ thuật</h2>
+    </div>
+    <div class="cards-3">
+      <div class="card stack"><div class="thumb"></div><h3>Tiêu đề bài viết</h3><span class="lbl" style="color:var(--muted)">12/06/2026 · 5 phút đọc</span></div>
+      <div class="card stack"><div class="thumb"></div><h3>Tiêu đề bài viết</h3><span class="lbl" style="color:var(--muted)">02/05/2026 · 8 phút đọc</span></div>
+      <div class="card stack"><div class="thumb"></div><h3>Tiêu đề bài viết</h3><span class="lbl" style="color:var(--muted)">18/04/2026 · 3 phút đọc</span></div>
+    </div>
+    <div class="center" style="margin-top:28px"><a class="btn btn--ghost">Xem tất cả bài viết →</a></div>
+  </div>
+</section>
+
+<!-- ===================== 12 · OPEN SOURCE ===================== -->
+<section id="opensource" class="section section--alt">
+  <span class="wf-tag">12 · Dự án mã nguồn mở</span>
+  <div class="container">
+    <div class="stack" style="margin-bottom:36px">
+      <span class="eyebrow">GitHub</span>
+      <h2 class="h-sec">Dự án mã nguồn mở</h2>
+    </div>
+    <div class="cards-2">
+      <div class="card stack">
+        <h3>repo-name</h3>
+        <div class="ph-text"><span class="ph-line"></span><span class="ph-line sm"></span></div>
+        <div class="repo-stats"><span class="repo-lang"><span class="d"></span>Swift</span><span>★ 120</span><span>⑂ 30</span></div>
+      </div>
+      <div class="card stack">
+        <h3>repo-name</h3>
+        <div class="ph-text"><span class="ph-line"></span><span class="ph-line sm"></span></div>
+        <div class="repo-stats"><span class="repo-lang"><span class="d"></span>Kotlin</span><span>★ 80</span><span>⑂ 12</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13 · CV ===================== -->
+<section id="cv" class="section">
+  <span class="wf-tag">13 · CV</span>
+  <div class="container">
+    <div class="cv">
+      <div class="lottie-ph" style="min-width:180px;min-height:160px">[ LOTTIE: document ]</div>
+      <div class="stack">
+        <h2 class="h-sec" style="margin:0">Tải CV của tôi</h2>
+        <p class="lead">Bản PDF đầy đủ kinh nghiệm, kỹ năng và dự án.</p>
+        <div class="row"><a class="btn btn--primary">⬇ Tải CV (PDF)</a><a class="btn btn--ghost">Xem online</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 14 · CONTACT ===================== -->
+<section id="contact" class="section section--alt">
+  <span class="wf-tag">14 · Liên hệ</span>
+  <div class="container grid-2" style="align-items:flex-start">
+    <div class="stack">
+      <span class="eyebrow">Liên hệ</span>
+      <h2 class="h-sec">Cùng làm việc nhé!</h2>
+      <div class="field"><label>Tên</label><div class="input"></div></div>
+      <div class="field"><label>Email</label><div class="input"></div></div>
+      <div class="field"><label>Lời nhắn</label><div class="input area"></div></div>
+      <a class="btn btn--primary" style="align-self:flex-start">Gửi tin nhắn</a>
+    </div>
+    <div class="stack">
+      <div class="lottie-ph" style="min-height:200px">[ LOTTIE: contact / mail ]</div>
+      <div class="social">
+        <div class="s"><span class="ic"></span>email@domain.com</div>
+        <div class="s"><span class="ic"></span>github.com/username</div>
+        <div class="s"><span class="ic"></span>linkedin.com/in/username</div>
+        <div class="s"><span class="ic"></span>x.com/username</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 15 · FOOTER ===================== -->
+<footer class="footer">
+  <span class="wf-tag" style="color:#fff;background:#333a4a;border-color:#454d61;position:static;display:inline-block;margin-bottom:18px">15 · Footer</span>
+  <div class="container">
+    <div class="footer__top">
+      <div class="logo" style="color:#fff"><span class="dot"></span> &lt;Tên của bạn&gt;</div>
+      <nav class="footer__links">
+        <a href="#about">Giới thiệu</a><a href="#projects">Dự án</a>
+        <a href="#blog">Bài viết</a><a href="#contact">Liên hệ</a>
+      </nav>
+      <div class="row">
+        <span class="ic" style="width:34px;height:34px;border-radius:10px;background:#333a4a;display:inline-block"></span>
+        <span class="ic" style="width:34px;height:34px;border-radius:10px;background:#333a4a;display:inline-block"></span>
+        <span class="ic" style="width:34px;height:34px;border-radius:10px;background:#333a4a;display:inline-block"></span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 &lt;Tên của bạn&gt;. Built with Next.js + Lottie.</span>
+      <a href="#hero">↑ Về đầu trang</a>
+    </div>
+  </div>
+</footer>
+
+<a href="#hero" class="to-top" title="Về đầu trang">↑</a>
+
+</body>
+</html>
